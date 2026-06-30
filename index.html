@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | IT & CS Researcher</title>
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            max-width: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+
+        .toast.info {
+            background-color: #007bff;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .cta-btn {
+            padding: 12px 30px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .project-card h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            color: #495057;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+        }
+
+        #contact .section-title {
+            color: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .contact-form button:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        .contact-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Admin Login Section - New Feature */
+        #admin-section {
+            background-color: #f0f2f5;
+        }
+
+        .admin-panel {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .admin-panel input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .admin-panel button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .admin-panel button:hover {
+            background-color: #218838;
+        }
+
+        .message-count {
+            background: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            header h1 {
+                font-size: 3rem;
+            }
+            .toast {
+                top: 70px;
+                right: 10px;
+                left: 10px;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <nav>
+        <div class="logo">CS_Research.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#admin-section">Admin</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Hello, World.</h1>
+        <h2>Software Engineering & Machine Learning Researcher</h2>
+        <a href="#projects" class="cta-btn">View My Work</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>I am an Information Technology and Computer Science student focused on bridging the gap between theoretical algorithms and practical application. My primary interests lie in exploring Deep Learning architectures, building robust operating systems, and developing scalable software solutions. I am constantly experimenting with new automation tools, frameworks, and cloud infrastructures.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Research & Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <h3>Computer Vision Disease Detection</h3>
+                <p>Designed an image classification model to detect anomalies in plant foliage. Leveraged lightweight neural network architectures and transfer learning to ensure high accuracy while maintaining efficiency for mobile deployment.</p>
+                <span class="tag">Deep Learning</span>
+                <span class="tag">MobileNetV2</span>
+                <span class="tag">Python</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Mobile Automation Utility</h3>
+                <p>Developed a cross-platform mobile application designed to automate repetitive communication tasks. Implemented native OS APIs to handle background processes and user permissions securely.</p>
+                <span class="tag">Flutter</span>
+                <span class="tag">Dart</span>
+                <span class="tag">Android API</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Legacy Systems Vulnerability Testing</h3>
+                <p>Created a comprehensive academic blueprint analyzing security flaws in outdated network management utilities. Built a sandboxed application to demonstrate the mechanics of OS command injection and privilege escalation.</p>
+                <span class="tag">Cybersecurity</span>
+                <span class="tag">Perl</span>
+                <span class="tag">Linux Networking</span>
+            </div>
+
+            <div class="project-card">
+                <h3>IoT Home Automation Dashboard</h3>
+                <p>Programmed hardware microcontrollers to interface with various sensors, transmitting data via lightweight messaging protocols. Built a synchronized web interface to monitor and control hardware states remotely.</p>
+                <span class="tag">ESP32</span>
+                <span class="tag">MQTT</span>
+                <span class="tag">Web Dev</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <form id="contactForm" class="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button type="submit" id="submitBtn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- New Admin Section -->
+    <section id="admin-section">
+        <h2 class="section-title">Admin Dashboard</h2>
+        <div class="admin-panel">
+            <h3 style="text-align:center; margin-bottom:20px;">View Received Messages</h3>
+            <input type="password" id="adminPassword" placeholder="Enter Admin Password">
+            <button onclick="adminLogin()">Login to View Messages</button>
+            <div id="messageDisplay" style="margin-top:20px; display:none;">
+                <hr>
+                <h4>Messages Received: <span id="messageCount" class="message-count">0</span></h4>
+                <div id="messagesList" style="text-align:left; max-height:300px; overflow-y:auto; background:#f8f9fa; padding:15px; border-radius:4px; margin-top:10px;">
+                    <!-- Messages will appear here -->
+                </div>
+                <button onclick="adminLogout()" style="margin-top:10px; background:#dc3545; color:white; border:none; padding:8px 20px; border-radius:4px; cursor:pointer;">Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CS Research Portfolio. Deployed as a Web Application with Flask Backend.</p>
+    </footer>
+
+    <script>
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 5000);
+        }
+
+        // Handle contact form submission
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Validate
+            if (!name || !email || !message) {
+                showToast('Please fill in all fields!', 'error');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                showToast('Please enter a valid email address!', 'error');
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Sending...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('email', email);
+                formData.append('message', message);
+                
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showToast(result.message, 'success');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    showToast(result.message, 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Send Message';
+            }
+        });
+
+        // Admin login function
+        async function adminLogin() {
+            const password = document.getElementById('adminPassword').value.trim();
+            
+            if (!password) {
+                showToast('Please enter the admin password!', 'error');
+                return;
+            }
+            
+            try {
+                const formData = new FormData();
+                formData.append('password', password);
+                
+                const response = await fetch('/admin/login', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showToast('Logged in successfully!', 'success');
+                    document.getElementById('messageDisplay').style.display = 'block';
+                    fetchMessages();
+                } else {
+                    showToast('Invalid password!', 'error');
+                }
+            } catch (error) {
+                showToast('Network error. Please try again.', 'error');
+            }
+        }
+
+        // Fetch messages from server
+        async function fetchMessages() {
+            try {
+                const response = await fetch('/admin/dashboard');
+                const data = await response.json();
+                
+                if (data.status === 'error') {
+                    showToast('Please login first.', 'error');
+                    document.getElementById('messageDisplay').style.display = 'none';
+                    return;
+                }
+                
+                document.getElementById('messageCount').textContent = data.total_messages;
+                
+                const messagesList = document.getElementById('messagesList');
+                messagesList.innerHTML = '';
+                
+                if (data.messages.length === 0) {
+                    messagesList.innerHTML = '<p style="color:#666; text-align:center;">No messages received yet.</p>';
+                    return;
+                }
+                
+                // Display messages newest first
+                data.messages.reverse().forEach(msg => {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.style.cssText = `
+                        background: white;
+                        padding: 12px;
+                        margin-bottom: 10px;
+                        border-radius: 4px;
+                        border-left: 4px solid #007bff;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                    `;
+                    msgDiv.innerHTML = `
+                        <strong>${msg.name}</strong> (${msg.email})
+                        <span style="color:#888; font-size:0.8rem; float:right;">${msg.timestamp}</span>
+                        <p style="margin-top:5px; color:#555;">${msg.message}</p>
+                    `;
+                    messagesList.appendChild(msgDiv);
+                });
+                
+            } catch (error) {
+                showToast('Error fetching messages.', 'error');
+            }
+        }
+
+        // Admin logout
+        async function adminLogout() {
+            try {
+                await fetch('/admin/logout', { method: 'POST' });
+                document.getElementById('messageDisplay').style.display = 'none';
+                document.getElementById('adminPassword').value = '';
+                showToast('Logged out successfully.', 'info');
+            } catch (error) {
+                showToast('Error logging out.', 'error');
+            }
+        }
+    </script>
+
+</body>
+</html>
